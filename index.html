@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREM MADHAN | SOFTWARE ENGINEER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono&display=swap');
+        
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --accent: #22d3ee;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --grid: rgba(34, 211, 238, 0.05);
+        }
+
+        .light-mode {
+            --bg: #f4f4f5;
+            --text: #09090b;
+            --accent: #0891b2;
+            --card-bg: #ffffff;
+            --card-border: rgba(0, 0, 0, 0.1);
+            --grid: rgba(0, 0, 0, 0.03);
+        }
+
+        /* LOADER STYLES */
+        #loader {
+            position: fixed; inset: 0; background: #000; z-index: 20000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .load-bar { width: 200px; height: 1px; background: rgba(34, 211, 238, 0.2); position: relative; overflow: hidden; }
+        .load-progress { position: absolute; height: 100%; width: 0%; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; animation: load 2s forwards; }
+        
+        @keyframes load {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        /* GLOBAL STYLES */
+        * { cursor: none !important; margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; transition: background 0.5s, color 0.5s; overflow-x: hidden; }
+        .scroller { height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+        section { height: 100vh; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; position: relative; padding: 40px; }
+        .bg-lines { position: absolute; inset: 0; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 80px 80px; z-index: -1; }
+        #cursor { width: 12px; height: 12px; background: var(--accent); border-radius: 50%; position: fixed; pointer-events: none; z-index: 10000; box-shadow: 0 0 15px var(--accent); transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s, opacity 0.3s, background 0.3s; }
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--accent); }
+        .card-outline { border: 1px solid var(--card-border); background: var(--card-bg); border-radius: 4px; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .card-outline:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .btn-verify { border: 1px solid var(--accent); color: var(--accent); padding: 12px 24px; font-size: 10px; border-radius: 2px; transition: 0.3s; display: inline-block; margin-top: 24px; font-family: 'JetBrains Mono', monospace; }
+        .btn-verify:hover { background: var(--accent); color: #fff; }
+        #mode-toggle { position: fixed; top: 30px; left: 30px; z-index: 10001; padding: 8px 16px; border: 1px solid var(--card-border); background: var(--card-bg); font-size: 10px; border-radius: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <p class="mono text-[9px] mb-4 opacity-50 uppercase tracking-[0.5em]">Initializing_Protocol...</p>
+        <div class="load-bar"><div class="load-progress"></div></div>
+    </div>
+
+    <div id="cursor"></div>
+    <button id="mode-toggle" class="mono uppercase">Toggle_Mode</button>
+
+    <div class="scroller">
+        <section>
+            <div class="bg-lines"></div>
+            <div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+                <div class="space-y-6">
+                    <p class="mono uppercase tracking-[0.4em]">Computer Engineering // FRCRCE Bandra</p>
+                    <h1 class="text-9xl font-extrabold tracking-tighter leading-none">PREM<br>MADHAN.</h1>
+                    <div class="h-1 w-24 bg-cyan-500"></div>
+                    <p class="max-w-sm text-sm opacity-40 uppercase tracking-[0.3em] leading-relaxed">Software Developer focused on high-performance system architecture.</p>
+                </div>
+                <div class="relative">
+                    <img src="maphoto.jpeg" class="w-full h-[550px] object-cover object-top rounded-sm grayscale hover:grayscale-0 transition-all duration-1000 border border-white/10 shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="bg-lines"></div>
+            <div class="max-w-6xl w-full px-10">
+                <div class="flex justify-between items-end mb-16 border-b border-white/10 pb-8">
+                    <h2 class="text-4xl font-light tracking-widest uppercase">Academic_Records</h2>
+                    <p class="mono opacity-30 text-xs">MathWorks Verified</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card-outline p-10">
+                        <p class="mono text-[10px]">VERIFIED_STATUS //</p>
+                        <h3 class="text-xl font-bold mt-4 uppercase tracking-tight">Machine Learning Onramp</h3>
+                        <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=5fdbda6f-9fac-40f3-9937-b6043251d3b7&" target="_blank" class="btn-verify uppercase">Verify_Link</a>
+                    </div>
+                    <div class="card-outline p-10">
+                        <p class="mono text-[10px]">VERIFIED_STATUS //</p>
+                        <h3 class="text-xl font-bold mt-4 uppercase tracking-tight">Deep Learning Onramp</h3>
+                        <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=885b91e3-8e44-4f14-b6a3-3b46b5b53480&" target="_blank" class="btn-verify uppercase">Verify_Link</a>
+                    </div>
+                    <div class="card-outline p-10">
+                        <p class="mono text-[10px]">VERIFIED_STATUS //</p>
+                        <h3 class="text-xl font-bold mt-4 uppercase tracking-tight">MATLAB Onramp</h3>
+                        <a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=bd38676d-8947-4959-9975-f85959960244&" target="_blank" class="btn-verify uppercase">Verify_Link</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="bg-lines"></div>
+            <div class="max-w-5xl w-full grid md:grid-cols-2 gap-20 px-10">
+                <div class="space-y-8">
+                    <h2 class="text-7xl font-extrabold tracking-tighter uppercase italic">About.</h2>
+                    <div class="text-lg leading-relaxed opacity-60">
+                        <p>Computer Engineering student at <strong>FRCRCE, Bandra</strong>. I am a software developer driven by the latest technological shifts and how robust system architectures can be used to build high-performance applications.</p>
+                    </div>
+                    <div class="flex gap-10 border-t border-white/10 pt-10">
+                        <a href="https://github.com/premm13" target="_blank" class="mono hover:opacity-50 transition">GITHUB</a>
+                        <a href="https://linkedin.com/in/prem-madhan" target="_blank" class="mono hover:opacity-50 transition">LINKEDIN</a>
+                        <a href="https://instagram.com/prem_im1306" target="_blank" class="mono hover:opacity-50 transition">INSTAGRAM</a>
+                    </div>
+                </div>
+                <div class="card-outline p-12">
+                    <form class="space-y-6">
+                        <input type="text" placeholder="NAME" class="w-full bg-transparent border-b border-zinc-500 pb-3 outline-none focus:border-cyan-400 transition text-xs tracking-[0.2em] uppercase">
+                        <input type="email" placeholder="EMAIL ADDRESS" class="w-full bg-transparent border-b border-zinc-500 pb-3 outline-none focus:border-cyan-400 transition text-xs tracking-[0.2em] uppercase">
+                        <textarea placeholder="MESSAGE" rows="2" class="w-full bg-transparent border-b border-zinc-500 pb-3 outline-none focus:border-cyan-400 transition text-xs tracking-[0.2em] uppercase resize-none"></textarea>
+                        <button type="button" class="w-full py-5 bg-black text-white dark:bg-white dark:text-black text-[10px] font-bold tracking-[0.5em] hover:bg-cyan-500 transition duration-500 uppercase border border-white/10">Send_Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Loader timeout
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 800);
+            }, 2000); // 2 seconds boot sequence
+        });
+
+        // Cursor & Toggle logic remains same
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, .card-outline, input, textarea').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.width = '60px'; cursor.style.height = '60px';
+                cursor.style.background = 'transparent'; cursor.style.border = '1px solid var(--accent)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.width = '12px'; cursor.style.height = '12px';
+                cursor.style.background = 'var(--accent)'; cursor.style.border = 'none';
+            });
+        });
+
+        document.getElementById('mode-toggle').addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+        });
+    </script>
+</body>
+</html>
